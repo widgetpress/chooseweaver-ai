@@ -1,0 +1,15 @@
+{
+  "name": "widgetpress",
+  "description": "Widget Press plugins for Claude: ChooseWeaver, for writing branching stories.",
+  "owner": {
+    "name": "Widget Press",
+    "url": "https://chooseweaver.com"
+  },
+  "plugins": [
+    {
+      "name": "chooseweaver",
+      "source": "./claude",
+      "description": "Write branching stories with Claude in ChooseWeaver on your Mac or PC."
+    }
+  ]
+}

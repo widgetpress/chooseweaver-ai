@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "chooseweaver": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/scripts/chooseweaver"
+    }
+  }
+}

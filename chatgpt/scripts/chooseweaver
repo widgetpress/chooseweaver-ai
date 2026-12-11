@@ -1,0 +1,36 @@
+#!/bin/sh
+# Starts ChooseWeaver's own helper (chooseweaver-mcp) on a Mac. The helper ships inside the
+# ChooseWeaver app and talks only to the ChooseWeaver app running on this computer; this script
+# just finds it. It reads no files, writes nothing and sends nothing over the network.
+#
+# Where it looks, in order: /Applications, ~/Applications, then Spotlight by the app's ID
+# (com.widgetpress.ChooseWeaver). If ChooseWeaver isn't found, or is too old to have the helper,
+# it answers Claude itself with no tools and a note saying what to do.
+
+HELPER=Contents/MacOS/chooseweaver-mcp
+for app in /Applications/ChooseWeaver.app "$HOME/Applications/ChooseWeaver.app"; do
+  [ -x "$app/$HELPER" ] && exec "$app/$HELPER"
+done
+if command -v mdfind >/dev/null 2>&1; then
+  found=$(mdfind "kMDItemCFBundleIdentifier == 'com.widgetpress.ChooseWeaver'" 2>/dev/null | while IFS= read -r app; do
+    [ -x "$app/$HELPER" ] && { printf '%s\n' "$app"; break; }
+  done)
+  [ -n "$found" ] && exec "$found/$HELPER"
+fi
+
+# Not found: a minimal MCP server over stdio with no tools, so Claude can tell the writer why.
+NOTE="ChooseWeaver isn't installed on this Mac, or it's older than the version that works with Claude. Install or update ChooseWeaver from the Mac App Store (https://chooseweaver.com), open your story, and turn on Settings, under AI Apps."
+while IFS= read -r line || [ -n "$line" ]; do
+  id=$(printf '%s' "$line" | sed -n -E 's/.*"id"[[:space:]]*:[[:space:]]*("[^"]*"|[0-9]+).*/\1/p')
+  method=$(printf '%s' "$line" | sed -n -E 's/.*"method"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p')
+  [ -z "$id" ] && continue
+  case "$method" in
+    initialize)
+      pv=$(printf '%s' "$line" | sed -n -E 's/.*"protocolVersion"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p')
+      [ -z "$pv" ] && pv="2025-06-18"
+      printf '{"jsonrpc":"2.0","id":%s,"result":{"protocolVersion":"%s","capabilities":{"tools":{}},"serverInfo":{"name":"chooseweaver","version":"0"},"instructions":"%s"}}\n' "$id" "$pv" "$NOTE" ;;
+    tools/list) printf '{"jsonrpc":"2.0","id":%s,"result":{"tools":[]}}\n' "$id" ;;
+    ping) printf '{"jsonrpc":"2.0","id":%s,"result":{}}\n' "$id" ;;
+    *) printf '{"jsonrpc":"2.0","id":%s,"error":{"code":-32601,"message":"%s"}}\n' "$id" "$NOTE" ;;
+  esac
+done

@@ -1,0 +1,23 @@
+{
+  "name": "chooseweaver",
+  "displayName": "ChooseWeaver",
+  "version": "1.0.0",
+  "description": "Write branching stories with Claude: read, add and link pages in the story open in ChooseWeaver on your Mac or PC.",
+  "author": {
+    "name": "Widget Press",
+    "url": "https://chooseweaver.com"
+  },
+  "homepage": "https://chooseweaver.com",
+  "repository": "https://github.com/widgetpress/chooseweaver-ai",
+  "keywords": [
+    "writing",
+    "gamebook",
+    "interactive fiction",
+    "branching story",
+    "education"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "license": "MIT"
+}
