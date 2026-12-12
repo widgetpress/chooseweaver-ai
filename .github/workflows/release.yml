@@ -25,4 +25,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version || github.ref_name }}
-        run: gh release create "$VERSION" dist/*.zip --target "$GITHUB_SHA" --title "ChooseWeaver AI $VERSION" --notes "Download the zip for your AI app. Setup steps: https://github.com/widgetpress/chooseweaver-ai#readme"
+        run: |
+          gh release create "$VERSION" dist/*.zip --target "$GITHUB_SHA" --title "ChooseWeaver AI $VERSION" --notes "Download the zip for your AI app. Setup steps: https://github.com/widgetpress/chooseweaver-ai#readme"
