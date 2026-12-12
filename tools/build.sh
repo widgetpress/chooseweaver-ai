@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 sh tools/sync.sh
 rm -rf dist && mkdir -p dist
-(cd claude && zip -qr ../dist/chooseweaver-claude.zip . -x '.DS_Store')
+(cd chooseweaver-claude && zip -qr ../dist/chooseweaver-claude.zip . -x '.DS_Store')
 tmp=$(mktemp -d)
 cp -R chatgpt/. "$tmp/mac"; rm -f "$tmp/mac/mcp.windows.json"
 (cd "$tmp/mac" && zip -qr "$OLDPWD/dist/chooseweaver-chatgpt-mac.zip" .)

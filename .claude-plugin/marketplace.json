@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "chooseweaver",
-      "source": "./claude",
+      "source": "./chooseweaver-claude",
       "description": "Write branching stories with Claude in ChooseWeaver on your Mac or PC."
     }
   ]
