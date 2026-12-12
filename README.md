@@ -68,11 +68,15 @@ Each plugin is a folder in this repository with the same name as its zip file:
 | [`chooseweaver-chatgpt-mac`](chooseweaver-chatgpt-mac/) | `chooseweaver-chatgpt-mac.zip` |
 | [`chooseweaver-chatgpt-windows`](chooseweaver-chatgpt-windows/) | `chooseweaver-chatgpt-windows.zip` |
 
-To create a plugin yourself, get this repository's code (clone it, or choose **Code › Download ZIP** on this page and unzip it), then zip the **contents** of the plugin's folder into a file with the same name and a `.zip` extension. Or just download the zip from Step 2 above and leave it zipped.
+**To create the Claude plugin yourself:**
+1. Clone this repository, or choose **Code › Download ZIP** on this page and unzip it.
+2. Find the `chooseweaver-claude` folder.
+3. Zip that folder into a file with a `.zip` extension. Mac: right-click it and choose **Compress "chooseweaver-claude"**. Windows: right-click it and choose **Compress to ZIP file**.
+4. Leave it zipped and add it to Claude, as in Step 3.
 
-**On a Mac:** open **Terminal**, type `cd ` (with a space), drag the `chooseweaver-ai` folder onto the Terminal window and press Return, then type `sh tools/build.sh` and press Return. All three zips appear in the `dist` folder. (Finder hides the files whose names start with a dot, such as `.mcp.json`, so selecting a folder's contents in Finder would leave them out.)
+Or just download `chooseweaver-claude.zip` in Step 2 and leave it zipped.
 
-**On Windows:** open the plugin's folder, select everything in it (Ctrl+A), right-click, choose **Compress to ZIP file**, and name it after the folder, for example `chooseweaver-claude.zip`.
+**For ChatGPT**, download the zip in Step 2. To build all three zips from the code on a Mac, open **Terminal** in the `chooseweaver-ai` folder and run `sh tools/build.sh`; they appear in the `dist` folder.
 
 ## Other ways in
 
