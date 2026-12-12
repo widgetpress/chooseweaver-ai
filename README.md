@@ -53,7 +53,7 @@ List the story, read a page, add a page, change a page's title, text or ending, 
 
 - `claude/` is the Claude plugin (the repo root's `.claude-plugin/marketplace.json` lists it), `chatgpt/` the ChatGPT plugin, `gemini/` the Gemini steps, and [`docs/manual-setup.md`](docs/manual-setup.md) adds the helper by hand to any app that runs local MCP servers.
 - `launchers/` holds the Mac starter (`chooseweaver`, finds ChooseWeaver and starts its helper `chooseweaver-mcp`) and the Windows starter (`chooseweaver.cmd`). `shared/skills/` holds the skills. Each plugin keeps its own copies, because AI apps only run files inside the plugin: `tools/sync.sh` refreshes them, `tools/check.sh` fails if they drift.
-- `tools/build.sh` builds the three zips into `dist/`. Pushing a tag such as `v1.0.1` builds them on GitHub and attaches them to a release, which is what the download links above point to.
+- `tools/build.sh` builds the three zips into `dist/`. Pushing a tag such as `v1.0.1`, or running the Release workflow from the Actions tab, builds them on GitHub and attaches them to a release, which is what the download links above point to.
 - Claude Code: `/plugin marketplace add widgetpress/chooseweaver-ai`, then `/plugin install chooseweaver@widgetpress`.
 
 </details>
