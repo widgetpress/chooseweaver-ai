@@ -1,61 +1,92 @@
 # ChooseWeaver AI
 
-Let an AI app help with the story you're writing in [ChooseWeaver](https://chooseweaver.com). It can read your story, draft pages and choices, link branches, find dead ends and show a page the way readers will see it.
+ChooseWeaver is an app for Mac and Windows for writing branching stories (gamebooks), where every choice leads to a page. This repository connects it to AI apps, so an AI can work on the story you have open: read it, draft pages and choices, link branches, find dead ends and show a page as readers will see it.
 
-**Your story stays on your computer.** The AI app talks only to ChooseWeaver on the same computer. ChooseWeaver holds no AI key and sends nothing anywhere.
+**Your story stays on your computer.** Every AI app here talks to one small helper, `chooseweaver-mcp`, which comes inside ChooseWeaver and connects only to ChooseWeaver on the same computer. ChooseWeaver holds no AI key and sends nothing anywhere. Nothing happens until you turn on **Settings › AI Apps** in ChooseWeaver.
 
-You don't need to download or build any code. Pick your AI app below and follow the steps.
+You don't need to download or build any code: follow the four steps below.
 
-> **Before you start:** you need the ChooseWeaver update that adds **AI Apps** to Settings, and the AI app's desktop app on the same Mac or PC (not the website).
+> **Before you start:** you need the ChooseWeaver update that adds **AI Apps** to Settings, and your AI app's desktop app (not the website) on the same Mac or PC.
 
----
+## Set up
 
-## Claude
+### Step 1: Get ChooseWeaver ready
 
-1. **Download the plugin:** [chooseweaver-claude.zip](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-claude.zip). Leave it zipped.
-2. **Turn on AI Apps in ChooseWeaver.** Open ChooseWeaver and your story, then open Settings (Mac: **ChooseWeaver › Settings…**, Windows: **File › Settings…**) and turn on **AI Apps**.
-3. **Add the plugin to Claude.** In the Claude desktop app, open **Plugins**, choose **Add**, then **Upload plugin**, and pick the file you downloaded.
-4. **Start a new chat** and ask, for example: *"List the story I have open in ChooseWeaver."*
+1. Install ChooseWeaver from the Mac App Store or the Microsoft Store.
+2. Open ChooseWeaver and open your story.
+3. Choose **Settings…** (Mac: ChooseWeaver menu, ⌘,; Windows: File menu, Ctrl+,) and turn on **AI Apps**.
 
-That's it. Every change Claude makes shows up in your story right away, and **Edit › Undo** in ChooseWeaver takes it back.
+### Step 2: Download the file for your AI app
 
-## ChatGPT
+Download one file from the [latest release](https://github.com/widgetpress/chooseweaver-ai/releases/latest):
 
-1. **Download the plugin for your computer:** [Mac](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-chatgpt-mac.zip) or [Windows](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-chatgpt-windows.zip). Leave it zipped.
-2. **Turn on AI Apps in ChooseWeaver**, as in step 2 for Claude.
-3. **Add the plugin to ChatGPT.** In the ChatGPT desktop app, open **Plugins**, choose **Add**, then **Upload plugin archive**, and pick the file you downloaded.
-4. **Switch to Work and choose Local** in the box where you type, then ask, for example: *"List the story I have open in ChooseWeaver."*
+| Your AI app | Download |
+|---|---|
+| Claude (Mac or Windows) | [chooseweaver-claude.zip](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-claude.zip) |
+| ChatGPT on a Mac | [chooseweaver-chatgpt-mac.zip](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-chatgpt-mac.zip) |
+| ChatGPT on Windows | [chooseweaver-chatgpt-windows.zip](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-chatgpt-windows.zip) |
+| Gemini for Mac | Nothing to download: go to Step 3 |
 
-ChatGPT only uses plugins that work with apps on your computer in **Work** chats set to **Local**, not in ordinary chats.
+Leave the file zipped: the AI app takes the .zip as it is.
 
-## Gemini (Mac)
+### Step 3: Add it to your AI app
 
-Gemini has no plugins yet, so there's nothing to download. See [Gemini setup](gemini/README.md): you paste one line into Gemini once. (Not yet tested with ChooseWeaver.)
+**Claude**
+1. Open the Claude desktop app and go to **Plugins**.
+2. Choose **Add**, then **Upload plugin**, and pick `chooseweaver-claude.zip`.
+3. Start a new chat.
 
----
+**ChatGPT**
+1. Open the ChatGPT desktop app and choose **Plugins › Add › Upload plugin archive**.
+2. Pick the file you downloaded (`chooseweaver-chatgpt-mac.zip` or `chooseweaver-chatgpt-windows.zip`).
+3. Switch to **Work** and choose **Local** in the composer. ChatGPT uses plugins that run on your computer only there, not in ordinary chats.
 
-## If it doesn't work
+**Gemini for Mac**
+1. Open **Customize › Connectors › + Add custom app › Local MCP**.
+2. Name it `ChooseWeaver`, and for the command paste `/Applications/ChooseWeaver.app/Contents/MacOS/chooseweaver-mcp` (ChooseWeaver's **Copy Setup** button copies it for you).
+3. Switch to **Task** mode. Gemini isn't tested with ChooseWeaver yet: see [gemini/](gemini/).
 
-- Make sure ChooseWeaver is open, with your story open, and **AI Apps** is on.
-- Start a **new** chat after adding the plugin. A chat that was already open won't see it.
-- Still stuck? Ask the AI *"Help me connect ChooseWeaver"*. The plugin includes setup help. Or contact us at https://chooseweaver.com.
+### Step 4: Try it
 
-## What Claude or ChatGPT can do
+With your story open in ChooseWeaver, ask: "Look at my ChooseWeaver story and tell me where readers get stuck."
 
-List the story, read a page, add a page, change a page's title, text or ending, add or change a choice, run ChooseWeaver's Check, and open a page in Play. It **can't** delete pages, change pictures, sounds or settings, or publish.
+Every change the AI makes is saved in your story and is one step of **Edit › Undo** in ChooseWeaver. Turn off **Settings › AI Apps** to stop it at once.
 
----
+### If the AI says it can't reach ChooseWeaver
 
-## For developers
+- ChooseWeaver must be open, with a story open.
+- **Settings › AI Apps** must be on.
+- If ChooseWeaver is asking you something (a question on the story window), answer it first.
 
-<details>
-<summary>How this repository is built</summary>
+## Make the zip files yourself
 
-- `claude/` is the Claude plugin (the repo root's `.claude-plugin/marketplace.json` lists it), `chatgpt/` the ChatGPT plugin, `gemini/` the Gemini steps, and [`docs/manual-setup.md`](docs/manual-setup.md) adds the helper by hand to any app that runs local MCP servers.
-- `launchers/` holds the Mac starter (`chooseweaver`, finds ChooseWeaver and starts its helper `chooseweaver-mcp`) and the Windows starter (`chooseweaver.cmd`). `shared/skills/` holds the skills. Each plugin keeps its own copies, because AI apps only run files inside the plugin: `tools/sync.sh` refreshes them, `tools/check.sh` fails if they drift.
-- `tools/build.sh` builds the three zips into `dist/`. Pushing a tag such as `v1.0.1`, or running the Release workflow from the Actions tab, builds them on GitHub and attaches them to a release, which is what the download links above point to.
-- Claude Code: `/plugin marketplace add widgetpress/chooseweaver-ai`, then `/plugin install chooseweaver@widgetpress`.
+You can build the same files from this code instead of downloading them.
 
-</details>
+**On a Mac**
+1. On this page, choose **Code › Download ZIP**, and open the downloaded file to unzip it.
+2. Open **Terminal**, type `cd ` (with a space), drag the unzipped `chooseweaver-ai-main` folder onto the Terminal window, and press Return.
+3. Type `sh tools/build.sh` and press Return.
+4. The three zip files are in the `dist` folder.
 
-MIT licensed · Widget Press, Inc.
+**On Windows** (the Claude plugin)
+1. On this page, choose **Code › Download ZIP**, then right-click the downloaded file and choose **Extract All**.
+2. Open the extracted folder, then the `claude` folder inside it.
+3. Select everything in it (Ctrl+A), right-click, and choose **Compress to ZIP file**. Name it `chooseweaver-claude.zip`.
+
+Zip what is inside the `claude` folder, not the folder itself.
+
+## Other ways in
+
+- **Claude Code:** `/plugin marketplace add widgetpress/chooseweaver-ai`, then `/plugin install chooseweaver@widgetpress`.
+- **Any app that runs local MCP servers:** add the helper by hand: [docs/manual-setup.md](docs/manual-setup.md).
+
+## What's in this repository
+
+- `claude/`, `chatgpt/`: the plugins. Each holds its own copies of the launchers and skills, because each AI app only runs files inside the plugin.
+- `gemini/`: Gemini's by-hand setup.
+- `launchers/`: the Mac starter (`chooseweaver`, finds ChooseWeaver and starts its helper) and the Windows starter (`chooseweaver.cmd`).
+- `shared/skills/`: skills that teach the AI how to work on a story and how to help with setup.
+- `tools/build.sh` builds the zip files into `dist/`; `tools/sync.sh` refreshes the plugins' copies; `tools/check.sh` fails if they drift.
+- Releases: run the **Release** workflow from the Actions tab with a version such as `v1.0.1` (or push that tag). It checks, builds the three zips and attaches them to a new release, which the download links above always point to.
+
+MIT licensed. Support: https://chooseweaver.com · Widget Press, Inc.

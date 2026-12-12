@@ -16,7 +16,12 @@ done
 if command -v claude >/dev/null 2>&1; then
   claude plugin validate ./claude --profile directory >/tmp/cw-validate.txt 2>&1 || { cat /tmp/cw-validate.txt; fail=1; }
 fi
-out=$(printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | HOME=/nonexistent PATH=/usr/bin:/bin sh launchers/chooseweaver)
-case "$out" in *'"id":1,"result"'*'"tools":[]'*) ;; *) echo "launcher fallback failed: $out"; fail=1;; esac
+# The fallback test needs a computer with no ChooseWeaver in /Applications (the launcher looks there first).
+if [ -x /Applications/ChooseWeaver.app/Contents/MacOS/chooseweaver-mcp ]; then
+  echo "skipped: launcher fallback test (ChooseWeaver is installed here)"
+else
+  out=$(printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | HOME=/nonexistent PATH=/usr/bin:/bin sh launchers/chooseweaver)
+  case "$out" in *'"id":1,"result"'*'"tools":[]'*) ;; *) echo "launcher fallback failed: $out"; fail=1;; esac
+fi
 [ $fail = 0 ] && echo "check: ok"
 exit $fail
