@@ -5,16 +5,20 @@
 set -e
 cd "$(dirname "$0")/.."
 fail=0
-for p in claude chatgpt; do
-  for f in chooseweaver chooseweaver.cmd; do cmp -s "launchers/$f" "$p/scripts/$f" || { echo "drift: $p/scripts/$f (run tools/sync.sh)"; fail=1; }; done
+for f in chooseweaver chooseweaver.cmd; do cmp -s "launchers/$f" "chooseweaver-claude/scripts/$f" || { echo "drift: chooseweaver-claude/scripts/$f (run tools/sync.sh)"; fail=1; }; done
+cmp -s launchers/chooseweaver chooseweaver-chatgpt-mac/scripts/chooseweaver || { echo "drift: chooseweaver-chatgpt-mac/scripts/chooseweaver (run tools/sync.sh)"; fail=1; }
+for p in chooseweaver-claude chooseweaver-chatgpt-mac chooseweaver-chatgpt-windows; do
   diff -rq shared/skills "$p/skills" >/dev/null || { echo "drift: $p/skills (run tools/sync.sh)"; fail=1; }
+  cmp -s LICENSE "$p/LICENSE" || { echo "drift: $p/LICENSE (run tools/sync.sh)"; fail=1; }
+done
+for p in chooseweaver-claude chooseweaver-chatgpt-mac; do
   [ -x "$p/scripts/chooseweaver" ] || { echo "not executable: $p/scripts/chooseweaver"; fail=1; }
 done
-for j in .claude-plugin/marketplace.json claude/.claude-plugin/plugin.json claude/.mcp.json chatgpt/plugin.json chatgpt/mcp.json chatgpt/mcp.windows.json; do
+for j in .claude-plugin/marketplace.json chooseweaver-claude/.claude-plugin/plugin.json chooseweaver-claude/.mcp.json chooseweaver-chatgpt-mac/plugin.json chooseweaver-chatgpt-mac/mcp.json chooseweaver-chatgpt-windows/plugin.json chooseweaver-chatgpt-windows/mcp.json; do
   python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$j" || { echo "bad JSON: $j"; fail=1; }
 done
 if command -v claude >/dev/null 2>&1; then
-  claude plugin validate ./claude --profile directory >/tmp/cw-validate.txt 2>&1 || { cat /tmp/cw-validate.txt; fail=1; }
+  claude plugin validate ./chooseweaver-claude --profile directory >/tmp/cw-validate.txt 2>&1 || { cat /tmp/cw-validate.txt; fail=1; }
 fi
 # The fallback test needs a computer with no ChooseWeaver in /Applications (the launcher looks there first).
 if [ -x /Applications/ChooseWeaver.app/Contents/MacOS/chooseweaver-mcp ]; then

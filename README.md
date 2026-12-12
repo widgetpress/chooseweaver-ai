@@ -44,7 +44,7 @@ Leave the file zipped: the AI app takes the .zip as it is.
 **Gemini for Mac**
 1. Open **Customize › Connectors › + Add custom app › Local MCP**.
 2. Name it `ChooseWeaver`, and for the command paste `/Applications/ChooseWeaver.app/Contents/MacOS/chooseweaver-mcp` (ChooseWeaver's **Copy Setup** button copies it for you).
-3. Switch to **Task** mode. Gemini isn't tested with ChooseWeaver yet: see [gemini/](gemini/).
+3. Switch to **Task** mode. Gemini isn't tested with ChooseWeaver yet: see [gemini](gemini/).
 
 ### Step 4: Try it
 
@@ -60,20 +60,19 @@ Every change the AI makes is saved in your story and is one step of **Edit › U
 
 ## Make the zip files yourself
 
-You can build the same files from this code instead of downloading them.
+Each plugin is a folder in this repository with the same name as its zip file:
 
-**On a Mac**
-1. On this page, choose **Code › Download ZIP**, and open the downloaded file to unzip it.
-2. Open **Terminal**, type `cd ` (with a space), drag the unzipped `chooseweaver-ai-main` folder onto the Terminal window, and press Return.
-3. Type `sh tools/build.sh` and press Return.
-4. The three zip files are in the `dist` folder.
+| Folder | Becomes |
+|---|---|
+| [`chooseweaver-claude`](chooseweaver-claude/) | `chooseweaver-claude.zip` |
+| [`chooseweaver-chatgpt-mac`](chooseweaver-chatgpt-mac/) | `chooseweaver-chatgpt-mac.zip` |
+| [`chooseweaver-chatgpt-windows`](chooseweaver-chatgpt-windows/) | `chooseweaver-chatgpt-windows.zip` |
 
-**On Windows** (the Claude plugin)
-1. On this page, choose **Code › Download ZIP**, then right-click the downloaded file and choose **Extract All**.
-2. Open the extracted folder, then the `claude` folder inside it.
-3. Select everything in it (Ctrl+A), right-click, and choose **Compress to ZIP file**. Name it `chooseweaver-claude.zip`.
+To create a plugin yourself, get this repository's code (clone it, or choose **Code › Download ZIP** on this page and unzip it), then zip the **contents** of the plugin's folder into a file with the same name and a `.zip` extension. Or just download the zip from Step 2 above and leave it zipped.
 
-Zip what is inside the `claude` folder, not the folder itself.
+**On a Mac:** open **Terminal**, type `cd ` (with a space), drag the `chooseweaver-ai` folder onto the Terminal window and press Return, then type `sh tools/build.sh` and press Return. All three zips appear in the `dist` folder. (Finder hides the files whose names start with a dot, such as `.mcp.json`, so selecting a folder's contents in Finder would leave them out.)
+
+**On Windows:** open the plugin's folder, select everything in it (Ctrl+A), right-click, choose **Compress to ZIP file**, and name it after the folder, for example `chooseweaver-claude.zip`.
 
 ## Other ways in
 
@@ -82,7 +81,7 @@ Zip what is inside the `claude` folder, not the folder itself.
 
 ## What's in this repository
 
-- `claude/`, `chatgpt/`: the plugins. Each holds its own copies of the launchers and skills, because each AI app only runs files inside the plugin.
+- `chooseweaver-claude/`, `chooseweaver-chatgpt-mac/`, `chooseweaver-chatgpt-windows/`: the plugins, each exactly what goes in its zip. Each holds its own copies of the starters, skills and LICENSE, because an AI app only runs files inside the plugin.
 - `gemini/`: Gemini's by-hand setup.
 - `launchers/`: the Mac starter (`chooseweaver`, finds ChooseWeaver and starts its helper) and the Windows starter (`chooseweaver.cmd`).
 - `shared/skills/`: skills that teach the AI how to work on a story and how to help with setup.

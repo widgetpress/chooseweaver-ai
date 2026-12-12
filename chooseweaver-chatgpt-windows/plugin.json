@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chooseweaver",
+  "version": "1.0.0",
+  "description": "Write branching stories with ChatGPT: read, add and link pages in the story open in ChooseWeaver on your Mac or PC.",
+  "author": { "name": "Widget Press", "url": "https://chooseweaver.com" },
+  "homepage": "https://chooseweaver.com",
+  "repository": "https://github.com/widgetpress/chooseweaver-ai",
+  "license": "MIT",
+  "keywords": ["writing", "gamebook", "interactive fiction", "branching story", "education"],
+  "extensions": { "com.openai": { "requires_local_executor": true } }
+}
