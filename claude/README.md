@@ -6,9 +6,12 @@ ChooseWeaver is an app for Mac and Windows for writing branching stories (gamebo
 
 ## Set up
 
-1. Install ChooseWeaver from the Mac App Store or the Microsoft Store, open your story, and turn on **Settings › AI Apps**.
-2. Add this plugin in the Claude app: **Plugins › Discover**, find **ChooseWeaver**, and select **Add**. Or, in Claude Code: `/plugin install chooseweaver@widgetpress` after `/plugin marketplace add widgetpress/chooseweaver-ai`.
-3. Start a new chat and ask, for example: "Look at my story and tell me where readers get stuck."
+1. Download [chooseweaver-claude.zip](https://github.com/widgetpress/chooseweaver-ai/releases/latest/download/chooseweaver-claude.zip) and leave it zipped.
+2. Open ChooseWeaver and your story, then turn on **Settings › AI Apps**.
+3. In the Claude desktop app, open **Plugins**, choose **Add**, then **Upload plugin**, and pick the zip.
+4. Start a new chat and ask, for example: "Look at my story and tell me where readers get stuck."
+
+In Claude Code: `/plugin marketplace add widgetpress/chooseweaver-ai`, then `/plugin install chooseweaver@widgetpress`.
 
 Every change Claude makes is saved in your story and is one step of Edit › Undo.
 
